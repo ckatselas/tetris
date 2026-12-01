@@ -33,10 +33,28 @@ export default function App() {
   const inputRef = useRef(makeInput());
   const audioRef = useRef(null);
   const gameRef = useRef(null);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(() => {
+    try { return localStorage.getItem('gb-tetris-muted') === '1'; } catch (e) { return false; }
+  });
 
-  if (!audioRef.current) audioRef.current = createAudio();
+  if (!audioRef.current) {
+    audioRef.current = createAudio();
+    audioRef.current.setMuted(muted);
+  }
   if (!gameRef.current) gameRef.current = new Game(audioRef.current);
+
+  const mutedRef = useRef(muted);
+  const toggleMute = useCallback(() => {
+    const next = !mutedRef.current;
+    mutedRef.current = next;
+    setMuted(next);
+    audioRef.current.setMuted(next);
+    if (!next) {
+      audioRef.current.unlock();
+      audioRef.current.sfx('select');
+    }
+    try { localStorage.setItem('gb-tetris-muted', next ? '1' : '0'); } catch (e) { /* ignore */ }
+  }, []);
 
   const press = useCallback((btn) => {
     const inp = inputRef.current;
@@ -79,6 +97,10 @@ export default function App() {
   // Keyboard
   useEffect(() => {
     const down = (e) => {
+      if (e.code === 'KeyM' && !e.repeat) {
+        toggleMute();
+        return;
+      }
       const b = KEYMAP[e.code];
       if (!b) return;
       e.preventDefault();
@@ -108,13 +130,8 @@ export default function App() {
       window.removeEventListener('blur', blur);
       document.removeEventListener('visibilitychange', vis);
     };
-  }, [press, release]);
+  }, [press, release, toggleMute]);
 
-  const toggleMute = () => {
-    const m = !muted;
-    setMuted(m);
-    audioRef.current.setMuted(m);
-  };
 
   return (
     <div className="app">
@@ -142,17 +159,9 @@ export default function App() {
           <span className="brand-c"> COLOUR</span>
         </div>
 
-        <Controls press={press} release={release} />
+        <Controls press={press} release={release} muted={muted} toggleMute={toggleMute} />
 
         <div className="shell-foot">
-          <button
-            type="button"
-            className="mute"
-            onClick={toggleMute}
-            aria-label={muted ? 'Unmute' : 'Mute'}
-          >
-            {muted ? 'SOUND OFF' : 'SOUND ON'}
-          </button>
           <div className="speaker" aria-hidden="true">
             {Array.from({ length: 6 }, (_, i) => <span key={i} />)}
           </div>
@@ -160,7 +169,7 @@ export default function App() {
       </div>
 
       <p className="keys">
-        Keys: ← → move · ↓ soft drop · X rotate right · Z rotate left · Enter start/pause · Shift select (hide next)
+        Keys: ← → move · ↓ soft drop · X rotate right · Z rotate left · Enter start/pause · Shift select (hide next) · M mute
       </p>
     </div>
   );
@@ -268,7 +277,31 @@ function DPad({ press, release }) {
   );
 }
 
-function Controls({ press, release }) {
+function MuteButton({ muted, toggleMute }) {
+  const onPointerDown = (e) => {
+    e.preventDefault();
+    e.currentTarget.classList.add('down');
+    toggleMute();
+  };
+  const up = (e) => e.currentTarget.classList.remove('down');
+  return (
+    <div className="pill-wrap">
+      <div
+        className={`pill mute-pill${muted ? ' is-muted' : ''}`}
+        role="switch"
+        aria-checked={!muted}
+        aria-label={muted ? 'Sound off' : 'Sound on'}
+        onPointerDown={onPointerDown}
+        onPointerUp={up}
+        onPointerCancel={up}
+        onPointerLeave={up}
+      />
+      <span className="btn-label">{muted ? 'MUTE' : 'SOUND'}</span>
+    </div>
+  );
+}
+
+function Controls({ press, release, muted, toggleMute }) {
   return (
     <div className="controls">
       <div className="row-main">
@@ -281,6 +314,7 @@ function Controls({ press, release }) {
       <div className="row-ss">
         <PillButton btn="select" label="SELECT" press={press} release={release} />
         <PillButton btn="start" label="START" press={press} release={release} />
+        <MuteButton muted={muted} toggleMute={toggleMute} />
       </div>
     </div>
   );

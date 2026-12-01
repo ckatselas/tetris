@@ -284,7 +284,7 @@ body {
 .row-ss {
   display: flex;
   justify-content: center;
-  gap: 1.8em;
+  gap: 1.5em;
   margin-top: 0.8em;
 }
 
@@ -317,21 +317,10 @@ body {
 
 .shell-foot {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: flex-end;
   margin-top: 0.6em;
   min-height: 3.5em;
-}
-
-.mute {
-  font: inherit;
-  font-size: 0.55em;
-  color: #6c6862;
-  background: none;
-  border: 0.15em solid #a9a49d;
-  border-radius: 1em;
-  padding: 0.3em 0.8em;
-  cursor: pointer;
 }
 
 .speaker {
@@ -363,4 +352,27 @@ body {
   .keys {
     display: none;
   }
+}
+
+/* mute toggle — a third rubber pill; turns red with an indicator dot when muted */
+.mute-pill {
+  position: relative;
+}
+
+.mute-pill::after {
+  content: '';
+  position: absolute;
+  right: -1em;
+  top: 50%;
+  width: 0.45em;
+  height: 0.45em;
+  margin-top: -0.225em;
+  border-radius: 50%;
+  background: #6f6b66;
+  box-shadow: inset 0 0.05em 0.1em rgba(0, 0, 0, 0.4);
+}
+
+.mute-pill.is-muted::after {
+  background: radial-gradient(circle at 35% 35%, #ff9a9a, #e3141e 60%, #7a0a0f);
+  box-shadow: 0 0 0.4em #ff2a2a;
 }
