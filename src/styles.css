@@ -381,20 +381,21 @@ body {
 /* ---------- landscape phones: D-pad left, screen centred, buttons right ---------- */
 @media (orientation: landscape) and (max-height: 560px) {
   .app {
-    --u: min(calc(100dvh / 22), calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right)) / 52));
+    --vw: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+    --u: min(calc(100dvh / 22), calc(var(--vw) / 46));
   }
 
   .shell {
     width: auto;
     font-size: var(--u);
     display: grid;
-    grid-template-columns: 13em auto 13em;
+    grid-template-columns: 11em auto 11em;
     grid-template-rows: auto auto;
     grid-template-areas:
       'dpad bezel ab'
       'dpad brand ss';
-    column-gap: 1em;
-    padding: 1em 1.4em;
+    column-gap: 0.8em;
+    padding: 0.5em 0.6em;
     border-radius: 0.8em 0.8em 4em 0.8em;
   }
 
@@ -408,16 +409,34 @@ body {
 
   .bezel {
     grid-area: bezel;
+    padding: 0.4em 0.8em 0.9em;
+    border-radius: 0.6em 0.6em 2em 0.6em;
+  }
+
+  .bezel-label {
+    margin-bottom: 0.35em;
+  }
+
+  /* drop the LED column so the screen gets the width */
+  .led-col {
+    display: none;
+  }
+
+  .bezel-inner {
+    margin-left: 0;
   }
 
   .brand {
     grid-area: brand;
-    margin-top: 0.5em;
+    margin-top: 0.3em;
+    font-size: 1em;
   }
 
+  /* as big as the phone allows: limited by height, or by width left over
+     after the two control columns */
   .screen {
     flex: none;
-    height: 15em;
+    height: min(calc(100dvh - 5.6 * var(--u)), calc((var(--vw) - 27 * var(--u)) / 1.111));
     width: auto;
   }
 
@@ -425,27 +444,27 @@ body {
     grid-area: dpad;
     align-self: center;
     justify-self: center;
-    width: 11em;
-    height: 11em;
+    width: 10.5em;
+    height: 10.5em;
   }
 
   .dpad-h {
     left: 0.5em;
     right: 0.5em;
-    top: 3.8em;
-    height: 3.4em;
+    top: 3.6em;
+    height: 3.3em;
   }
 
   .dpad-v {
     top: 0.5em;
     bottom: 0.5em;
-    left: 3.8em;
-    width: 3.4em;
+    left: 3.6em;
+    width: 3.3em;
   }
 
   .dpad-c {
-    left: 4.8em;
-    top: 4.8em;
+    left: 4.55em;
+    top: 4.55em;
     width: 1.4em;
     height: 1.4em;
   }
@@ -461,8 +480,8 @@ body {
     grid-area: ss;
     align-self: start;
     justify-self: center;
-    gap: 0.9em;
-    margin-top: -1.2em;
+    gap: 0.7em;
+    margin-top: -0.6em;
   }
 
   .pill {
@@ -473,8 +492,8 @@ body {
     margin-top: 0;
     min-height: 0;
     position: absolute;
-    left: 2.2em;
-    bottom: 0.6em;
+    left: 1.4em;
+    bottom: 0.5em;
   }
 
   .speaker {
