@@ -136,6 +136,7 @@ export default function App() {
   return (
     <div className="app">
       <div className="shell">
+        <div className="shell-left">
         <div className="bezel">
           <div className="bezel-label">
             <span className="stripe" />
@@ -158,13 +159,16 @@ export default function App() {
           <span className="brand-b"> BOY</span>
           <span className="brand-c"> COLOUR</span>
         </div>
+        </div>
 
+        <div className="shell-right">
         <Controls press={press} release={release} muted={muted} toggleMute={toggleMute} />
 
         <div className="shell-foot">
           <div className="speaker" aria-hidden="true">
             {Array.from({ length: 6 }, (_, i) => <span key={i} />)}
           </div>
+        </div>
         </div>
       </div>
 
