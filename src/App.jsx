@@ -118,10 +118,6 @@ export default function App() {
   return (
     <div className="app">
       <div className="shell">
-        <div className="shell-top">
-          <span className="power">◀ OFF·ON ▶</span>
-        </div>
-
         <div className="bezel">
           <div className="bezel-label">
             <span className="stripe" />

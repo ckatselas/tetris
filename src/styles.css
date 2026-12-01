@@ -22,8 +22,10 @@ body {
 }
 
 .app {
-  --w: min(100vw, 440px, 57dvh);
+  --w: min(114vw, 560px, 64dvh);
   min-height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -38,7 +40,7 @@ body {
   font-size: calc(var(--w) / 30);
   background: linear-gradient(160deg, #d8d4cf 0%, #c6c2bc 55%, #b7b2ab 100%);
   border-radius: 0.8em 0.8em 4.5em 0.8em;
-  padding: 0 1.4em 1em;
+  padding: 1em 1.4em 1em;
   box-shadow:
     inset 0 0.15em 0 rgba(255, 255, 255, 0.6),
     inset -0.2em -0.3em 0.4em rgba(0, 0, 0, 0.15),
@@ -47,6 +49,7 @@ body {
 }
 
 .shell-top {
+  display: none;
   height: 1.8em;
   border-bottom: 0.12em solid #a9a49d;
   margin: 0 -1.4em 1.1em;
@@ -93,14 +96,14 @@ body {
   display: flex;
   align-items: center;
   gap: 0.6em;
-  margin-left: -0.9em;
+  margin-left: -0.8em;
 }
 
 .led-col {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 2.4em;
+  width: 1.8em;
   gap: 0.3em;
   margin-top: -3em;
 }
@@ -161,7 +164,8 @@ body {
 
 /* ---------- controls ---------- */
 .controls {
-  margin-top: 1em;
+  margin-top: 0.6em;
+  padding: 0 1.3em;
 }
 
 .row-main {
@@ -173,8 +177,8 @@ body {
 
 .dpad {
   position: relative;
-  width: 9em;
-  height: 9em;
+  width: 12em;
+  height: 12em;
   touch-action: none;
   cursor: pointer;
 }
@@ -188,26 +192,26 @@ body {
 }
 
 .dpad-h {
-  left: 0.5em;
-  right: 0.5em;
-  top: 3.1em;
-  height: 2.8em;
+  left: 0.6em;
+  right: 0.6em;
+  top: 4.15em;
+  height: 3.7em;
   border-radius: 0.35em;
 }
 
 .dpad-v {
-  top: 0.5em;
-  bottom: 0.5em;
-  left: 3.1em;
-  width: 2.8em;
+  top: 0.6em;
+  bottom: 0.6em;
+  left: 4.15em;
+  width: 3.7em;
   border-radius: 0.35em;
 }
 
 .dpad-c {
-  left: 3.9em;
-  top: 3.9em;
-  width: 1.2em;
-  height: 1.2em;
+  left: 5.2em;
+  top: 5.2em;
+  width: 1.6em;
+  height: 1.6em;
   border-radius: 50%;
   background: radial-gradient(#3a3a42, #222227);
   box-shadow: none;
@@ -216,11 +220,11 @@ body {
 .arr {
   position: absolute;
   color: #55555e;
-  font-size: 0.7em;
+  font-size: 0.9em;
   pointer-events: none;
 }
 
-.arr.up { left: 50%; top: 1.4em; transform: translateX(-50%); }
+.arr.up { left: 50%; top: 1.5em; transform: translateX(-50%); }
 .arr.down { left: 50%; bottom: 1.4em; transform: translateX(-50%); }
 .arr.left { top: 50%; left: 1.3em; transform: translateY(-50%); }
 .arr.right { top: 50%; right: 1.3em; transform: translateY(-50%); }
@@ -254,8 +258,8 @@ body {
 }
 
 .round-btn {
-  width: 3.6em;
-  height: 3.6em;
+  width: 4.2em;
+  height: 4.2em;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #d0457f, #a3195b 55%, #6e0e3c);
   box-shadow: 0 0.25em 0 #5a0a31, 0 0.35em 0.4em rgba(0, 0, 0, 0.3);
@@ -281,7 +285,7 @@ body {
   display: flex;
   justify-content: center;
   gap: 1.8em;
-  margin-top: 1.4em;
+  margin-top: 0.8em;
 }
 
 .pill-wrap {
