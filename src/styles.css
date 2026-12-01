@@ -378,27 +378,41 @@ body {
   box-shadow: 0 0 0.4em #ff2a2a;
 }
 
-/* ---------- landscape phones: screen left, all controls to the right ---------- */
+/* ---------- landscape phones: D-pad left, screen centred, buttons right ---------- */
 @media (orientation: landscape) and (max-height: 560px) {
   .app {
-    /* one unit sized so the whole console fits the short side */
-    --u: min(calc(100dvh / 22), calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right)) / 46));
+    --u: min(calc(100dvh / 22), calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right)) / 52));
   }
 
   .shell {
     width: auto;
     font-size: var(--u);
-    display: flex;
-    align-items: stretch;
-    gap: 1.4em;
-    padding: 1em 1.4em 1em;
+    display: grid;
+    grid-template-columns: 13em auto 13em;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      'dpad bezel ab'
+      'dpad brand ss';
+    column-gap: 1em;
+    padding: 1em 1.4em;
     border-radius: 0.8em 0.8em 4em 0.8em;
   }
 
-  .shell-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  /* flatten wrappers so their children become grid items */
+  .shell-left,
+  .shell-right,
+  .controls,
+  .row-main {
+    display: contents;
+  }
+
+  .bezel {
+    grid-area: bezel;
+  }
+
+  .brand {
+    grid-area: brand;
+    margin-top: 0.5em;
   }
 
   .screen {
@@ -407,58 +421,68 @@ body {
     width: auto;
   }
 
-  .brand {
-    margin-top: 0.5em;
-  }
-
-  .shell-right {
-    width: 21em;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .controls {
-    margin-top: 0;
-    padding: 0;
-  }
-
   .dpad {
-    width: 10.5em;
-    height: 10.5em;
+    grid-area: dpad;
+    align-self: center;
+    justify-self: center;
+    width: 11em;
+    height: 11em;
   }
 
   .dpad-h {
     left: 0.5em;
     right: 0.5em;
-    top: 3.6em;
-    height: 3.3em;
+    top: 3.8em;
+    height: 3.4em;
   }
 
   .dpad-v {
     top: 0.5em;
     bottom: 0.5em;
-    left: 3.6em;
-    width: 3.3em;
+    left: 3.8em;
+    width: 3.4em;
   }
 
   .dpad-c {
-    left: 4.55em;
-    top: 4.55em;
+    left: 4.8em;
+    top: 4.8em;
     width: 1.4em;
     height: 1.4em;
+  }
+
+  .ab {
+    grid-area: ab;
+    align-self: center;
+    justify-self: center;
+    margin: 2em 0 0;
+  }
+
+  .row-ss {
+    grid-area: ss;
+    align-self: start;
+    justify-self: center;
+    gap: 0.9em;
+    margin-top: -1.2em;
+  }
+
+  .pill {
+    width: 3em;
   }
 
   .shell-foot {
     margin-top: 0;
     min-height: 0;
     position: absolute;
-    right: 1.2em;
+    left: 2.2em;
     bottom: 0.6em;
   }
 
+  .speaker {
+    margin: 0;
+  }
+
   .speaker span {
-    height: 2.6em;
+    height: 1.8em;
   }
 
   .keys {
