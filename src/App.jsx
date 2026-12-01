@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Game, FPS } from './game/engine.js';
 import { render, SCREEN_W, SCREEN_H } from './game/render.js';
-import { createAudio } from './game/audio.js';
+import { createAudio, suspendPlaybackMode } from './game/audio.js';
 
 const BUTTONS = ['left', 'right', 'up', 'down', 'a', 'b', 'start', 'select'];
 
@@ -95,6 +95,7 @@ export default function App() {
       if (document.hidden) {
         blur();
         gameRef.current.autoPause();
+        suspendPlaybackMode();
       }
     };
     window.addEventListener('keydown', down);
