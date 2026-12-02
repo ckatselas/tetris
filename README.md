@@ -1,5 +1,7 @@
 # Zmyxo
 
+**Play:** https://ckatselas.github.io/zmyxo/
+
 Zmyxo is a falling-block puzzle game in React. It plays by the rules of the 1989 Game Boy classic, with a coloured palette. It's built to play in a phone browser, with an on-screen D-pad, A/B and START/SELECT.
 
 ## How faithful is it
