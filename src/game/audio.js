@@ -214,7 +214,7 @@ export function createAudio() {
         case 'line':
           [523, 659, 784, 1046].forEach((f, i) => tone(f, t + i * 0.06, 0.07, { vol: 0.45 }));
           break;
-        case 'tetris':
+        case 'quad':
           [523, 659, 784, 1046, 784, 1046, 1318, 1568].forEach((f, i) => tone(f, t + i * 0.06, 0.08, { vol: 0.5 }));
           break;
         case 'levelup':

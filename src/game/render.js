@@ -118,26 +118,39 @@ function drawPieceAt(ctx, id, r, px, py) {
 
 // ---------- screens ----------
 
+// block glyphs for the title logo (5 rows tall)
+const LOGO = [
+  ['###', '..#', '.#.', '#..', '###'], // Z
+  ['#...#', '##.##', '#.#.#', '#...#', '#...#'], // M
+  ['#.#', '#.#', '.#.', '.#.', '.#.'], // Y
+  ['#.#', '#.#', '.#.', '#.#', '#.#'], // X
+  ['###', '#.#', '#.#', '#.#', '###'], // O
+];
+
 function drawTitle(ctx, game) {
   panelBackground(ctx);
   brickRow(ctx, 0);
   brickRow(ctx, 17);
-  box(ctx, 12, 16, 136, 48);
-  const word = 'TETRIS';
-  const ids = [5, 7, 2, 4, 1, 3];
-  const x0 = 80 - (word.length * 16) / 2 + 2;
-  for (let i = 0; i < word.length; i++) {
-    const [, base, dark] = PIECE_COLOURS[ids[i]];
-    drawText(ctx, word[i], x0 + i * 16 + 1, 27, dark, 2);
-    drawText(ctx, word[i], x0 + i * 16, 26, base, 2);
-  }
-  centerText(ctx, 'GAME BOY STYLE', 80, 48, C.dark);
+  box(ctx, 2, 10, 156, 60);
+
+  // ZMYXO logo built from piece tiles, one colour per letter
+  const t = getTiles();
+  const ids = [5, 7, 2, 4, 6];
+  let lx = 6;
+  LOGO.forEach((glyph, li) => {
+    glyph.forEach((row, ry) => {
+      for (let rx = 0; rx < row.length; rx++) {
+        if (row[rx] === '#') ctx.drawImage(t.piece[ids[li]], lx + rx * 8, 16 + ry * 8);
+      }
+    });
+    lx += glyph[0].length * 8 + 3;
+  });
+  centerText(ctx, 'BLOCK PUZZLE', 80, 59, C.dark);
 
   // a little row of pieces
   const show = [6, 3, 1, 2, 4, 7, 5];
-  const t = getTiles();
-  for (let i = 0; i < show.length; i++) ctx.drawImage(t.piece[show[i]], 24 + i * 16, 74);
-  for (let i = 0; i < show.length; i++) ctx.drawImage(t.piece[show[(i + 3) % 7]], 32 + i * 16, 82);
+  for (let i = 0; i < show.length; i++) ctx.drawImage(t.piece[show[i]], 24 + i * 16, 76);
+  for (let i = 0; i < show.length; i++) ctx.drawImage(t.piece[show[(i + 3) % 7]], 32 + i * 16, 84);
 
   box(ctx, 36, 98, 88, 16);
   drawText(ctx, '>', 42, 103, C.ink);

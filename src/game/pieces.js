@@ -1,4 +1,4 @@
-// Tetromino definitions — Game Boy Tetris (1989) uses the left-handed
+// Zmyxo piece definitions. Uses the Game Boy's left-handed
 // Nintendo Rotation System: no wall kicks, T/J/L spawn flat-side up,
 // and the vertical I/S/Z states sit in the left-centre column.
 //

@@ -34,7 +34,7 @@ export default function App() {
   const audioRef = useRef(null);
   const gameRef = useRef(null);
   const [muted, setMuted] = useState(() => {
-    try { return localStorage.getItem('gb-tetris-muted') === '1'; } catch (e) { return false; }
+    try { return (localStorage.getItem('zmyxo-muted') ?? localStorage.getItem('gb-tetris-muted')) === '1'; } catch (e) { return false; }
   });
 
   if (!audioRef.current) {
@@ -53,7 +53,7 @@ export default function App() {
       audioRef.current.unlock();
       audioRef.current.sfx('select');
     }
-    try { localStorage.setItem('gb-tetris-muted', next ? '1' : '0'); } catch (e) { /* ignore */ }
+    try { localStorage.setItem('zmyxo-muted', next ? '1' : '0'); } catch (e) { /* ignore */ }
   }, []);
 
   const press = useCallback((btn) => {

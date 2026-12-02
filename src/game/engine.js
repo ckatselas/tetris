@@ -1,4 +1,4 @@
-// Game Boy Tetris rules engine. Runs at the Game Boy's 59.73 fps and is
+// Zmyxo rules engine (Game Boy rules). Runs at the Game Boy's 59.73 fps and is
 // stepped one frame at a time by the React shell.
 import { PIECES } from './pieces.js';
 
@@ -18,11 +18,12 @@ const MAX_SCORE = 999999;
 const SPAWN_X = 3;
 const SPAWN_Y = -1;
 
-const SCORE_KEY = 'gb-tetris-scores-v1';
+const SCORE_KEY = 'zmyxo-scores-v1';
+const OLD_SCORE_KEY = 'gb-tetris-scores-v1'; // carried over from before the rename
 
 function loadScores() {
   try {
-    const s = JSON.parse(localStorage.getItem(SCORE_KEY));
+    const s = JSON.parse(localStorage.getItem(SCORE_KEY) || localStorage.getItem(OLD_SCORE_KEY));
     if (s && Array.isArray(s.A) && Array.isArray(s.B)) return s;
   } catch (e) { /* storage unavailable */ }
   return { A: [0, 0, 0], B: [0, 0, 0] };
@@ -308,7 +309,7 @@ export class Game {
       this.clearing = full;
       this.phase = 'clear';
       this.timer = CLEAR_FRAMES;
-      this.audio.sfx(full.length === 4 ? 'tetris' : 'line');
+      this.audio.sfx(full.length === 4 ? 'quad' : 'line');
     } else {
       this.audio.sfx('lock');
       this.phase = 'are';

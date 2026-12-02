@@ -1,6 +1,6 @@
-# Tetris — Game Boy Colour Edition
+# Zmyxo
 
-A React remake of 1989 Game Boy Tetris with the original rules and a coloured palette. It's built to play in a phone browser, with an on-screen D-pad, A/B and START/SELECT.
+Zmyxo is a falling-block puzzle game in React. It plays by the rules of the 1989 Game Boy classic, with a coloured palette. It's built to play in a phone browser, with an on-screen D-pad, A/B and START/SELECT.
 
 ## How faithful is it
 
@@ -34,7 +34,7 @@ npm run dev
 
 ## Deploy to GitHub Pages
 
-1. Push this folder to the `main` branch of a GitHub repo (for example `ckatselas/tetris`).
+1. Push this folder to the `main` branch of a GitHub repo (for example `ckatselas/zmyxo`).
 2. In the repo, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 3. Each push to `main` builds the game and deploys it to `https://<user>.github.io/<repo>/`.
 
